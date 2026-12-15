@@ -1,1 +1,1 @@
-# projeto_portfolio
+# Projeto que mostra a minha linha do tempo, na minha carreira de TI. Com meus projetos acadêmicos, de desenvolvimento, experiências e habilidades.
