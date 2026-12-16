@@ -1,0 +1,104 @@
+.sobre-section {
+  background-color: #f8fafc;
+  padding: 2.5rem 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.titulo-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.titulo-secao {
+  font-size: 2.2rem;
+  color: #0f172a;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.titulo-toggle:hover .titulo-secao {
+  color: #2563eb;
+  transition: color 0.3s ease;
+}
+.titulo-toggle:hover .seta:not(.rotacionada) {
+  transform: translateY(3px);
+}
+
+/* Seta */
+.seta {
+  font-size: 1.2rem;
+  color: #2563eb;
+  transition: transform 0.4s ease;
+}
+
+.seta.rotacionada {
+  transform: rotate(180deg);
+}
+
+/* Grid de conteúdo */
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Estado fechado (padrão) */
+.animar-abertura {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+  transform: translateY(-10px);
+  overflow: hidden;
+  transition:
+    max-height 0.4s ease-out,
+    opacity 0.4s ease-out,
+    margin-top 0.4s ease-out,
+    transform 0.4s ease-out;
+}
+
+/* Estado aberto (ativado pelo clique) */
+.animar-abertura.aberto {
+  opacity: 1;
+  max-height: 800px; /* Valor seguro para desktop e mobile */
+  margin-top: 2.5rem;
+  transform: translateY(0);
+}
+
+.sobre-texto p {
+  color: #475569;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.sobre-skills h3 {
+  color: #1e3a8a;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.skills-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skill-badge {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}

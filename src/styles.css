@@ -1,1 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-primary: #ffffff;      /* Branco puro (fundo principal) */
+  --bg-secondary: #f1f5f9;    /* Cinza azulado bem claro (seções alternadas e cards) */
+  --accent-primary: #2563eb;  /* Azul royal vibrante (botões principais, links e destaques) */
+  --accent-hover: #1d4ed8;    /* Azul mais escuro (efeito hover) */
+  --accent-light: #dbeafe;    /* Azul bem suave (fundo de tags de tecnologias/badges) */
+  --text-primary: #0f172a;    /* Azul marinho quase preto (títulos - melhor leitura que preto puro) */
+  --text-secondary: #475569;  /* Cinza ardósia (parágrafos e descrições) */
+  --border-color: #e2e8f0;    /* Borda sutil para separar os cards */
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+}

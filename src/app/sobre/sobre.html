@@ -1,0 +1,39 @@
+<section class="sobre-section">
+  <div class="container">
+
+    <!-- Cabeçalho clicável com a seta -->
+    <div class="titulo-toggle" (click)="alternar()">
+      <h2 class="titulo-secao">Sobre <span>Mim</span></h2>
+      <span class="seta" [class.rotacionada]="portfolioService.sobreAberto()">▼</span>
+    </div>
+
+    <!-- Conteúdo que abre e fecha -->
+    <div class="sobre-grid animar-abertura" [class.aberto]="portfolioService.sobreAberto()">
+      <div class="sobre-texto">
+        <p>
+          Sou desenvolvedor apaixonado por resolver problemas através da tecnologia.
+          Tenho foco no ecossistema <strong>Angular e TypeScript</strong>, criando interfaces
+          intuitivas, rápidas e com código limpo.
+        </p>
+        <p>
+          Busco constantemente evoluir minhas habilidades em arquitetura de software,
+          boas práticas de UI/UX e integração com APIs REST.
+        </p>
+      </div>
+
+      <div class="sobre-skills">
+        <h3>Principais Tecnologias</h3>
+        <div class="skills-lista">
+          <span class="skill-badge">Angular</span>
+          <span class="skill-badge">TypeScript</span>
+          <span class="skill-badge">JavaScript (ES6+)</span>
+          <span class="skill-badge">HTML5 & CSS3</span>
+          <span class="skill-badge">RxJS</span>
+          <span class="skill-badge">Git & GitHub</span>
+          <span class="skill-badge">APIs REST</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

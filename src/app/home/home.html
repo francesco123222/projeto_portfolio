@@ -1,0 +1,62 @@
+<section id="home" class="home-section">
+  <div class="home-container">
+
+    <!-- Bloco Principal -->
+    <div class="home-main">
+      <div class="home-text">
+        <span class="status-tag">● Venham me conhecer!</span>
+        <h1>Olá, eu sou <span>Francesco</span></h1>
+        <h2>Desenvolvedor Web & Especialista Angular</h2>
+        <p>
+          Construo aplicações modernas, responsivas e focadas na melhor experiência
+          para o usuário, unindo código limpo e design funcional.
+        </p>
+
+        <div class="home-buttons">
+          <button type="button" (click)="irParaSecao('projetos')" class="btn-blue">Explorar Projetos</button>
+          <button type="button" (click)="irParaSecao('contatos')" class="btn-white">Falar Comigo</button>
+        </div>
+      </div>
+
+      <div class="home-photo">
+        <div class="photo-frame">
+          <!-- Coloque sua foto na pasta public/ ou src/assets/ -->
+          <img src="assets/person.jpg" alt="Foto de perfil">
+        </div>
+      </div>
+    </div>
+
+    <!-- Faixa de Destaques Rápidos (Azul suave sobre branco) -->
+    <div class="home-highlights">
+
+      <!-- Card 1: Leva para Sobre Mim -->
+      <div class="highlight-item clicavel" (click)="irParaSecao('sobre')">
+        <div class="highlight-header">
+          <strong>+2 Anos</strong>
+          <span class="seta-indicador">↓</span>
+        </div>
+        <span>de experiência com desenvolvimento</span>
+      </div>
+
+      <!-- Card 2: Leva para Projetos -->
+      <div class="highlight-item clicavel" (click)="irParaSecao('projetos')">
+        <div class="highlight-header">
+          <strong>+10 Projetos</strong>
+          <span class="seta-indicador">↓</span>
+        </div>
+        <span>entregues e publicados</span>
+      </div>
+
+      <!-- Card 3: Apenas informativo -->
+      <div class="highlight-item">
+        <div class="highlight-header">
+          <strong>Angular & TS</strong>
+        </div>
+        <span>foco em arquitetura escalável</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+

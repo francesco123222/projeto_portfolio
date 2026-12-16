@@ -1,0 +1,71 @@
+.contato-section {
+  background-color: #0f172a; /* Azul marinho escuro para fechar o site */
+  color: #ffffff;
+  padding: 5rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.contato-box {
+  max-width: 700px;
+  margin: 0 auto 4rem;
+}
+
+.contato-box h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.contato-box p {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.contato-botoes {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Aplica o mesmo estilo base para <a> e <button> */
+.contato-botoes a,
+.contato-botoes button {
+  padding: 0.85rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-branco {
+  background-color: #2563eb;
+  border: 1px solid #2563eb; /* Mantém a altura idêntica aos botões com borda */
+  color: #ffffff;
+}
+
+.btn-branco:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.btn-transparente {
+  background-color: transparent; /* Remove o fundo cinza padrão da tag <button> */
+  border: 1px solid #334155;
+  color: #f8fafc;
+}
+
+.btn-transparente:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.footer {
+  border-top: 1px solid #1e293b;
+  padding-top: 1.5rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}

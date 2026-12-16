@@ -1,0 +1,131 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); /* Sombra bem sutil para dar profundidade */
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  flex-direction: row; /* Garante tudo na mesma linha */
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
+.logo span {
+  color: #2563eb;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links button:not(.btn-nav-contato) {
+  position: relative;
+  background: none;
+  border: none;
+  color: #475569;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 0.35rem 0;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.nav-links button:not(.btn-nav-contato):hover {
+  color: #2563eb;
+}
+
+/* Linha azul animada abaixo do link no hover */
+.nav-links button:not(.btn-nav-contato)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #2563eb;
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.nav-links button:not(.btn-nav-contato):hover::after {
+  width: 100%;
+}
+
+/* Botão Contato em destaque na direita */
+.nav-links .btn-nav-contato {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links .btn-nav-contato:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Compensa a altura da navbar fixa ao rolar */
+app-home,
+app-sobre,
+app-projetos,
+app-contato {
+  display: block;
+  scroll-margin-top: 72px;
+}
+
+@media (max-width: 600px) {
+  .navbar-container {
+    padding: 0.8rem 1rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-links button:not(.btn-nav-contato) {
+    font-size: 0.85rem;
+  }
+
+  .nav-links .btn-nav-contato {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}

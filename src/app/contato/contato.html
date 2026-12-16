@@ -1,0 +1,26 @@
+<section class="contato-section">
+  <div class="container contato-box">
+    <h2>Vamos trabalhar juntos?</h2>
+    <p>Estou disponível para vagas, freelas ou troca de ideias sobre desenvolvimento.</p>
+
+    <div class="contato-botoes">
+      <a href="mailto:seuemail@exemplo.com" class="btn-branco">Enviar E-mail</a>
+
+      <!-- Opção prática para quem usa webmail -->
+      <button type="button" (click)="copiarEmail()" class="btn-transparente">
+        {{ emailCopiado ? 'E-mail copiado!' : 'Copiar E-mail' }}
+      </button>
+
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-transparente">
+        LinkedIn
+      </a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-transparente">
+        GitHub
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Francesco Antony. Desenvolvido com Angular.</p>
+  </footer>
+</section>

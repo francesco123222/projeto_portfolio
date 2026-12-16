@@ -1,0 +1,36 @@
+<section class="projetos-section">
+  <div class="container">
+
+    <!-- Cabeçalho clicável com a seta -->
+    <div class="titulo-toggle" (click)="alternar()">
+      <h2 class="titulo-secao">Meus <span>Projetos</span></h2>
+      <span class="seta" [class.rotacionada]="portfolioService.projetosAberto()">▼</span>
+    </div>
+
+    <!-- Grade de projetos que abre e fecha -->
+      <div class="projetos-grid animar-abertura" [class.aberto]="portfolioService.projetosAberto()">
+        @for (projeto of listaProjetos; track projeto.titulo) {
+          <article class="projeto-card">
+            <div class="card-topo">
+              <h3>{{ projeto.titulo }}</h3>
+              <p>{{ projeto.descricao }}</p>
+            </div>
+
+            <div class="card-rodape">
+              <div class="tags">
+                @for (tech of projeto.tecnologias; track tech) {
+                  <span>{{ tech }}</span>
+                }
+              </div>
+
+              <div class="links">
+                <a [href]="projeto.github" target="_blank" rel="noopener noreferrer" class="link-code">Código</a>
+                <a [href]="projeto.demo" target="_blank" rel="noopener noreferrer" class="link-demo">Ver Projeto ↗</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+  </div>
+</section>
