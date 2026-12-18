@@ -1,0 +1,662 @@
+diff --git a/src/app/contato/contato.css b/src/app/contato/contato.css
+index 8de1b02..109425b 100644
+--- a/src/app/contato/contato.css
++++ b/src/app/contato/contato.css
+@@ -11 +11 @@
+-  max-width: 720px;
++  max-width: 760px;
+@@ -24 +24,2 @@
+-  margin: 0 0 1.7rem;
++  max-width: 620px;
++  margin: 0 auto 1.7rem;
+@@ -29,0 +31,163 @@
++.formulario-contato {
++  width: 100%;
++  min-width: 0;
++  margin: 0 auto;
++  padding: clamp(1.2rem, 3vw, 2rem);
++  color: #0f172a;
++  background: #ffffff;
++  border: 1px solid rgb(226 232 240 / 90%);
++  border-radius: 1rem;
++  box-shadow: 0 18px 42px rgb(2 6 23 / 20%);
++  text-align: left;
++}
++
++.formulario-contato h3 {
++  margin: 0 0 1.25rem;
++  color: #0f172a;
++  font-size: 1.25rem;
++  font-weight: 750;
++  letter-spacing: -0.02em;
++}
++
++.aviso-configuracao {
++  margin: 0 0 1.25rem;
++  padding: 0.85rem 1rem;
++  color: #854d0e;
++  background: #fefce8;
++  border: 1px solid #fde68a;
++  border-radius: 0.65rem;
++  font-size: 0.9rem;
++  line-height: 1.55;
++}
++
++.formulario-grid {
++  display: grid;
++  grid-template-columns: repeat(2, minmax(0, 1fr));
++  gap: 1rem 1.1rem;
++}
++
++.campo-formulario {
++  display: flex;
++  min-width: 0;
++  flex-direction: column;
++  gap: 0.4rem;
++}
++
++.campo-largura-total {
++  grid-column: 1 / -1;
++}
++
++.campo-formulario label {
++  color: #1e293b;
++  font-size: 0.9rem;
++  font-weight: 700;
++}
++
++.campo-formulario input,
++.campo-formulario textarea {
++  display: block;
++  width: 100%;
++  min-width: 0;
++  min-height: 48px;
++  padding: 0.75rem 0.9rem;
++  color: #0f172a;
++  background: #ffffff;
++  border: 1px solid #cbd5e1;
++  border-radius: 0.55rem;
++  font-family: inherit;
++  font-size: 16px;
++  line-height: 1.5;
++  transition: border-color 0.18s ease, box-shadow 0.18s ease;
++}
++
++.campo-formulario textarea {
++  min-height: 140px;
++  resize: vertical;
++}
++
++.campo-formulario input::placeholder,
++.campo-formulario textarea::placeholder {
++  color: #94a3b8;
++  opacity: 1;
++}
++
++.campo-formulario input:focus,
++.campo-formulario textarea:focus {
++  border-color: #2563eb;
++  outline: none;
++  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);
++}
++
++.acoes-formulario {
++  display: flex;
++  justify-content: flex-end;
++  margin-top: 0.15rem;
++}
++
++.btn-enviar {
++  display: inline-flex;
++  min-width: 175px;
++  min-height: 48px;
++  align-items: center;
++  justify-content: center;
++  padding: 0.7rem 1.25rem;
++  color: #ffffff;
++  background: var(--accent-primary);
++  border: 1px solid var(--accent-primary);
++  border-radius: 0.55rem;
++  font-family: inherit;
++  font-size: 0.95rem;
++  font-weight: 750;
++  cursor: pointer;
++  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
++}
++
++.btn-enviar:hover:not(:disabled) {
++  background: var(--accent-hover);
++  border-color: var(--accent-hover);
++  transform: translateY(-1px);
++}
++
++.btn-enviar:disabled {
++  cursor: not-allowed;
++  opacity: 0.55;
++}
++
++.privacidade-formulario {
++  margin: 0.75rem 0 0;
++  color: #64748b;
++  font-size: 0.78rem;
++  line-height: 1.5;
++}
++
++.status-formulario {
++  min-height: 1.5em;
++  margin: 0.95rem 0 0;
++  color: #475569;
++  font-size: 0.9rem;
++  line-height: 1.5;
++}
++
++.status-formulario.status-sucesso { color: #166534; }
++.status-formulario.status-erro { color: #b91c1c; }
++
++/* Campo honeypot: invisível para pessoas, mas disponível para filtros antispam. */
++.campo-armadilha {
++  position: absolute;
++  left: -10000px;
++  width: 1px;
++  height: 1px;
++  overflow: hidden;
++}
++
++.contato-alternativo {
++  margin-top: 1.65rem;
++}
++
++.contato-alternativo-titulo {
++  margin: 0 0 0.75rem;
++  color: #cbd5e1;
++  font-size: 0.9rem;
++  font-weight: 600;
++}
++
+@@ -44 +208 @@
+-  min-height: 46px;
++  min-height: 44px;
+@@ -48,2 +212,4 @@
+-  padding: 0.65rem 1.2rem;
+-  border: 1px solid transparent;
++  padding: 0.6rem 1.1rem;
++  color: #f8fafc;
++  background: transparent;
++  border: 1px solid #475569;
+@@ -52 +218 @@
+-  font-size: 0.925rem;
++  font-size: 0.9rem;
+@@ -59,19 +225,2 @@
+-.btn-branco {
+-  color: #ffffff;
+-  background: var(--accent-primary);
+-  border-color: var(--accent-primary) !important;
+-}
+-
+-.btn-branco:hover {
+-  background: var(--accent-hover);
+-  border-color: var(--accent-hover) !important;
+-  transform: translateY(-1px);
+-}
+-
+-.btn-transparente {
+-  color: #f8fafc;
+-  background: transparent;
+-  border-color: #475569 !important;
+-}
+-
+-.btn-transparente:hover {
++.contato-botoes a:hover,
++.contato-botoes button:hover {
+@@ -80 +229 @@
+-  border-color: #60a5fa !important;
++  border-color: #60a5fa;
+@@ -84,7 +233 @@
+-.contato-pendente {
+-  margin: 0;
+-  color: #cbd5e1;
+-  font-size: 0.925rem;
+-}
+-
+-.contato-box > .mensagem-email {
++.mensagem-email {
+@@ -92 +235 @@
+-  margin: 0.9rem 0 0;
++  margin: 0.8rem 0 0;
+@@ -94 +237 @@
+-  font-size: 0.875rem;
++  font-size: 0.85rem;
+@@ -105,12 +248 @@
+-.footer p {
+-  margin: 0;
+-}
+-
+-@media (max-width: 520px) {
+-  .contato-section {
+-    padding: 3.25rem 1.1rem 1.2rem;
+-  }
+-
+-  .contato-box {
+-    margin-bottom: 2.5rem;
+-  }
++.footer p { margin: 0; }
+@@ -117,0 +250,7 @@
++@media (max-width: 600px) {
++  .contato-section { padding: 3.25rem 1rem 1.2rem; }
++  .contato-box { margin-bottom: 2.5rem; }
++  .formulario-grid { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
++  .campo-largura-total { grid-column: auto; }
++  .acoes-formulario { justify-content: stretch; }
++  .btn-enviar { width: 100%; }
+@@ -119,3 +258 @@
+-  .contato-botoes button {
+-    flex: 1 1 135px;
+-  }
++  .contato-botoes button { flex: 1 1 135px; }
+@@ -124,0 +262,3 @@
++  .campo-formulario input,
++  .campo-formulario textarea,
++  .btn-enviar,
+@@ -126,3 +266 @@
+-  .contato-botoes button {
+-    transition: none;
+-  }
++  .contato-botoes button { transition: none; }
+diff --git a/src/app/contato/contato.html b/src/app/contato/contato.html
+index 6a9318e..85219f9 100644
+--- a/src/app/contato/contato.html
++++ b/src/app/contato/contato.html
+@@ -5,0 +6 @@
++      Envie sua mensagem pelo formulário abaixo.
+@@ -8,6 +9,75 @@
+-    @if (emailContato || linkedinUrl || githubUrl) {
+-      <div class="contato-botoes" aria-label="Canais de contato">
+-        @if (emailContato) {
+-          <a [href]="'mailto:' + emailContato" class="btn-branco">Enviar e-mail</a>
+-          <button type="button" (click)="copiarEmail()" class="btn-transparente">
+-            {{ emailCopiado() ? 'E-mail copiado!' : 'Copiar e-mail' }}
++    <div class="formulario-contato">
++      <h3 id="formulario-contato-title">Envie uma mensagem</h3>
++
++      @if (!formularioConfigurado) {
++        <p class="aviso-configuracao" id="aviso-configuracao" role="status">
++          O formulário ainda está em configuração e não recebe mensagens. O proprietário do site
++          precisa conectar o endpoint do serviço de envio antes de publicar o portfólio.
++        </p>
++      }
++
++      <form
++        class="formulario-grid"
++        aria-labelledby="formulario-contato-title"
++        [attr.aria-describedby]="!formularioConfigurado ? 'aviso-configuracao' : null"
++        (submit)="enviarMensagem($event)"
++      >
++        <div class="campo-armadilha" aria-hidden="true">
++          <label for="website">Deixe este campo vazio</label>
++          <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
++        </div>
++
++        <div class="campo-formulario">
++          <label for="nome-contato">Nome</label>
++          <input
++            id="nome-contato"
++            name="name"
++            type="text"
++            autocomplete="name"
++            maxlength="80"
++            placeholder="Como podemos chamar você?"
++            required
++          >
++        </div>
++
++        <div class="campo-formulario">
++          <label for="email-visitante">Seu e-mail</label>
++          <input
++            id="email-visitante"
++            name="email"
++            type="email"
++            autocomplete="email"
++            maxlength="254"
++            placeholder="voce@exemplo.com"
++            required
++          >
++        </div>
++
++        <div class="campo-formulario campo-largura-total">
++          <label for="assunto-contato">Assunto</label>
++          <input
++            id="assunto-contato"
++            name="subject"
++            type="text"
++            maxlength="120"
++            placeholder="Sobre o que gostaria de conversar?"
++            required
++          >
++        </div>
++
++        <div class="campo-formulario campo-largura-total">
++          <label for="mensagem-contato">Mensagem</label>
++          <textarea
++            id="mensagem-contato"
++            name="message"
++            rows="5"
++            minlength="10"
++            maxlength="4000"
++            placeholder="Escreva sua mensagem..."
++            required
++          ></textarea>
++        </div>
++
++        <div class="acoes-formulario campo-largura-total">
++          <button type="submit" class="btn-enviar" [disabled]="enviando() || !formularioConfigurado">
++            {{ enviando() ? 'Enviando mensagem…' : 'Enviar mensagem' }}
+@@ -15,15 +85,14 @@
+-        }
+-        @if (linkedinUrl) {
+-          <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer" class="btn-transparente">
+-            LinkedIn <span aria-hidden="true">↗</span>
+-          </a>
+-        }
+-        @if (githubUrl) {
+-          <a [href]="githubUrl" target="_blank" rel="noopener noreferrer" class="btn-transparente">
+-            GitHub <span aria-hidden="true">↗</span>
+-          </a>
+-        }
+-      </div>
+-    } @else {
+-      <p class="contato-pendente">
+-        Os canais de contato serão disponibilizados aqui em breve.
++        </div>
++      </form>
++
++      <p class="privacidade-formulario">Ao enviar, seu nome, e-mail e mensagem serão processados pelo Formspree para encaminhar seu contato.</p>
++
++      <p
++        class="status-formulario"
++        role="status"
++        aria-live="polite"
++        aria-atomic="true"
++        [class.status-sucesso]="statusFormulario() === 'success'"
++        [class.status-erro]="statusFormulario() === 'error'"
++      >
++        {{ mensagemFormulario() }}
+@@ -31 +100 @@
+-    }
++    </div>
+@@ -33,3 +102,25 @@
+-    <p class="mensagem-email" role="status" aria-live="polite" aria-atomic="true">
+-      {{ mensagemEmail() }}
+-    </p>
++    <div class="contato-alternativo">
++      <p class="contato-alternativo-titulo">Outras formas de contato</p>
++      @if (emailConfigurado || linkedinConfigurado || githubConfigurado) {
++        <div class="contato-botoes" aria-label="Outros canais de contato">
++          @if (emailConfigurado) {
++            <button type="button" (click)="copiarEmail()" class="btn-transparente">
++              {{ emailCopiado() ? 'E-mail copiado!' : 'Copiar e-mail' }}
++            </button>
++          }
++          @if (linkedinConfigurado) {
++            <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer" class="btn-transparente">
++              LinkedIn <span aria-hidden="true">↗</span>
++            </a>
++          }
++          @if (githubConfigurado) {
++            <a [href]="githubUrl" target="_blank" rel="noopener noreferrer" class="btn-transparente">
++              GitHub <span aria-hidden="true">↗</span>
++            </a>
++          }
++        </div>
++      }
++      <p class="mensagem-email" role="status" aria-live="polite" aria-atomic="true">
++        {{ mensagemEmail() }}
++      </p>
++    </div>
+diff --git a/src/app/contato/contato.spec.ts b/src/app/contato/contato.spec.ts
+index abb2fd2..d1b89a6 100644
+--- a/src/app/contato/contato.spec.ts
++++ b/src/app/contato/contato.spec.ts
+@@ -4,0 +5,6 @@ import { Contato } from './contato';
++function criarEventoSubmit(formulario: HTMLFormElement): Event {
++  const evento = new Event('submit', { bubbles: true, cancelable: true });
++  Object.defineProperty(evento, 'target', { configurable: true, value: formulario });
++  return evento;
++}
++
+@@ -21 +27,7 @@ describe('Contato', () => {
+-  it('should render only the contact channels that are configured', () => {
++  it('should not use mailto because messages are sent through the contact form', () => {
++    const element = fixture.nativeElement as HTMLElement;
++    expect(element.querySelector('a[href^="mailto:"]')).toBeNull();
++    expect(element.querySelector('form')).toBeTruthy();
++  });
++
++  it('should render only the alternative contact channels that are configured', () => {
+@@ -24,3 +36,2 @@ describe('Contato', () => {
+-      component.emailContato ? `mailto:${component.emailContato}` : null,
+-      component.linkedinUrl || null,
+-      component.githubUrl || null,
++      component.linkedinConfigurado ? component.linkedinUrl : null,
++      component.githubConfigurado ? component.githubUrl : null,
+@@ -35 +46 @@ describe('Contato', () => {
+-      component.emailContato ? 1 : 0,
++      component.emailConfigurado ? 1 : 0,
+@@ -36,0 +48 @@ describe('Contato', () => {
++  });
+@@ -38,7 +50,27 @@ describe('Contato', () => {
+-    const notice = element.querySelector('.contato-pendente');
+-    if (expectedHrefs.length === 0) {
+-      expect(notice?.textContent).toContain(
+-        'Os canais de contato serão disponibilizados aqui em breve.',
+-      );
+-    } else {
+-      expect(notice).toBeNull();
++  it('should show a clear setup notice and disable sending until Formspree is configured', () => {
++    const element = fixture.nativeElement as HTMLElement;
++    const notice = element.querySelector('.aviso-configuracao');
++    const submit = element.querySelector<HTMLButtonElement>('button[type="submit"]');
++
++    expect(component.formularioConfigurado).toBe(false);
++    expect(notice?.textContent).toContain('ainda está em configuração');
++    expect(submit?.disabled).toBe(true);
++  });
++
++  it('should expose accessible status regions for form and copy feedback', () => {
++    const element = fixture.nativeElement as HTMLElement;
++    const statuses = element.querySelectorAll('[role="status"][aria-live="polite"]');
++    expect(statuses.length).toBeGreaterThanOrEqual(2);
++  });
++
++  it('should not send a request while the Formspree endpoint is missing', async () => {
++    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
++    const fetchSpy = vi.spyOn(globalThis, 'fetch');
++
++    try {
++      await component.enviarMensagem(criarEventoSubmit(form));
++      expect(fetchSpy).not.toHaveBeenCalled();
++      expect(component.statusFormulario()).toBe('info');
++      expect(component.mensagemFormulario()).toContain('não está conectado');
++    } finally {
++      fetchSpy.mockRestore();
+@@ -48,4 +80,41 @@ describe('Contato', () => {
+-  it('should expose an accessible status region for copy feedback', () => {
+-    const status = (fixture.nativeElement as HTMLElement).querySelector('[role="status"]');
+-    expect(status).toBeTruthy();
+-    expect(status?.getAttribute('aria-live')).toBe('polite');
++  it('should submit the form to Formspree and clear the fields after success', async () => {
++    Object.defineProperty(component, 'formspreeEndpoint', {
++      configurable: true,
++      value: 'https://formspree.io/f/demo123',
++    });
++    fixture.detectChanges();
++
++    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
++    (form.elements.namedItem('name') as HTMLInputElement).value = 'Pessoa Visitante';
++    (form.elements.namedItem('email') as HTMLInputElement).value = 'visitante@example.com';
++    (form.elements.namedItem('subject') as HTMLInputElement).value = 'Oportunidade profissional';
++    (form.elements.namedItem('message') as HTMLTextAreaElement).value = 'Gostaria de conversar sobre uma oportunidade.';
++
++    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
++      new Response(JSON.stringify({ ok: true }), {
++        status: 200,
++        headers: { 'Content-Type': 'application/json' },
++      }),
++    );
++
++    try {
++      await component.enviarMensagem(criarEventoSubmit(form));
++
++      expect(fetchSpy).toHaveBeenCalledWith(
++        'https://formspree.io/f/demo123',
++        expect.objectContaining({
++          method: 'POST',
++          headers: expect.objectContaining({ Accept: 'application/json' }),
++        }),
++      );
++      expect(JSON.parse(String(fetchSpy.mock.calls[0][1]?.body))).toEqual({
++        name: 'Pessoa Visitante',
++        email: 'visitante@example.com',
++        subject: 'Oportunidade profissional',
++        message: 'Gostaria de conversar sobre uma oportunidade.',
++      });
++      expect(component.statusFormulario()).toBe('success');
++      expect(form.elements.namedItem('name')).toHaveProperty('value', '');
++    } finally {
++      fetchSpy.mockRestore();
++    }
+@@ -55 +124 @@ describe('Contato', () => {
+-    if (!component.emailContato) {
++    if (!component.emailConfigurado) {
+@@ -57 +126 @@ describe('Contato', () => {
+-      expect(component.mensagemEmail()).toContain('Adicione seu e-mail');
++      expect(component.mensagemEmail()).toContain('Configure seu endereço de e-mail');
+diff --git a/src/app/contato/contato.ts b/src/app/contato/contato.ts
+index eec14d7..8517a49 100644
+--- a/src/app/contato/contato.ts
++++ b/src/app/contato/contato.ts
+@@ -11 +11 @@ export class Contato implements OnDestroy {
+-  // Preencha com seus dados reais antes de publicar o portfólio.
++  // Preserve seus dados reais de contato ao aplicar esta atualização.
+@@ -15,0 +16,4 @@ export class Contato implements OnDestroy {
++  // Crie um formulário em https://formspree.io/ e cole aqui o endpoint recebido.
++  // Exemplo: https://formspree.io/f/abcdefgh
++  readonly formspreeEndpoint = '';
++
+@@ -17,0 +22,3 @@ export class Contato implements OnDestroy {
++  readonly enviando = signal(false);
++  readonly mensagemFormulario = signal('');
++  readonly statusFormulario = signal<'idle' | 'success' | 'error' | 'info'>('idle');
+@@ -20,0 +28,87 @@ export class Contato implements OnDestroy {
++  get formularioConfigurado(): boolean {
++    return /^https:\/\/formspree\.io\/f\/[a-z0-9_-]+$/i.test(this.formspreeEndpoint);
++  }
++
++  get emailConfigurado(): boolean {
++    return Boolean(this.emailContato) && this.emailContato !== 'seuemail@examplo.com';
++  }
++
++  get linkedinConfigurado(): boolean {
++    return Boolean(this.linkedinUrl) && this.linkedinUrl !== 'https://linkedin.co';
++  }
++
++  get githubConfigurado(): boolean {
++    return Boolean(this.githubUrl) && this.githubUrl !== 'https://github.com';
++  }
++
++  async enviarMensagem(event: Event): Promise<void> {
++    event.preventDefault();
++
++    const formulario = event.target;
++    if (!(formulario instanceof HTMLFormElement) || this.enviando()) {
++      return;
++    }
++
++    if (!this.formularioConfigurado) {
++      this.definirStatusFormulario(
++        'O formulário ainda não está conectado. A configuração de envio precisa ser concluída antes da publicação.',
++        'info',
++      );
++      return;
++    }
++
++    if (!formulario.checkValidity()) {
++      formulario.reportValidity();
++      return;
++    }
++
++    const dados = new FormData(formulario);
++    const campoArmadilha = String(dados.get('_gotcha') ?? '').trim();
++
++    // Campo invisível usado como honeypot para reduzir envios automatizados.
++    if (campoArmadilha) {
++      return;
++    }
++
++    const payload = {
++      name: String(dados.get('name') ?? '').trim(),
++      email: String(dados.get('email') ?? '').trim(),
++      subject: String(dados.get('subject') ?? '').trim(),
++      message: String(dados.get('message') ?? '').trim(),
++    };
++
++    this.enviando.set(true);
++    this.definirStatusFormulario('Enviando sua mensagem…', 'info');
++
++    try {
++      const resposta = await fetch(this.formspreeEndpoint, {
++        method: 'POST',
++        headers: {
++          Accept: 'application/json',
++          'Content-Type': 'application/json',
++        },
++        body: JSON.stringify(payload),
++      });
++
++      if (!resposta.ok) {
++        const mensagem = resposta.status === 429
++          ? 'Muitas tentativas em sequência. Aguarde um pouco e tente novamente.'
++          : 'Não foi possível enviar sua mensagem. Confira os dados e tente novamente.';
++        throw new Error(mensagem);
++      }
++
++      formulario.reset();
++      this.definirStatusFormulario(
++        'Mensagem enviada com sucesso! Obrigado pelo contato. Responderei assim que possível.',
++        'success',
++      );
++    } catch (erro) {
++      const mensagem = erro instanceof Error && erro.message
++        ? erro.message
++        : 'Ocorreu um erro de conexão. Tente novamente em instantes.';
++      this.definirStatusFormulario(mensagem, 'error');
++    } finally {
++      this.enviando.set(false);
++    }
++  }
++
+@@ -22 +116 @@ export class Contato implements OnDestroy {
+-    if (!this.emailContato) {
++    if (!this.emailConfigurado) {
+@@ -24 +118 @@ export class Contato implements OnDestroy {
+-      this.mensagemEmail.set('Adicione seu e-mail em src/app/contato/contato.ts antes de publicar.');
++      this.exibirMensagemEmail('Configure seu endereço de e-mail antes de publicar o portfólio.');
+@@ -29 +123 @@ export class Contato implements OnDestroy {
+-      this.exibirMensagem('A cópia automática não está disponível neste navegador.');
++      this.exibirMensagemEmail('A cópia automática não está disponível neste navegador.');
+@@ -36 +130 @@ export class Contato implements OnDestroy {
+-      this.exibirMensagem('E-mail copiado para a área de transferência.');
++      this.exibirMensagemEmail('E-mail copiado para a área de transferência.');
+@@ -39 +133 @@ export class Contato implements OnDestroy {
+-      this.exibirMensagem('Não foi possível copiar o e-mail. Tente novamente.');
++      this.exibirMensagemEmail('Não foi possível copiar o e-mail. Tente novamente.');
+@@ -47 +141,9 @@ export class Contato implements OnDestroy {
+-  private exibirMensagem(mensagem: string): void {
++  private definirStatusFormulario(
++    mensagem: string,
++    status: 'idle' | 'success' | 'error' | 'info',
++  ): void {
++    this.statusFormulario.set(status);
++    this.mensagemFormulario.set(mensagem);
++  }
++
++  private exibirMensagemEmail(mensagem: string): void {
