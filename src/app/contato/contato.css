@@ -155,23 +155,27 @@
 
 .privacidade-formulario {
   margin: 0.75rem 0 0;
+  transform: translateY(12px);
   color: #64748b;
-  font-size: 0.78rem;
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.5;
 }
 
 .status-formulario {
   min-height: 1.5em;
   margin: 0.95rem 0 0;
-  color: #475569;
-  font-size: 0.9rem;
+  transform: translateY(10px);
+  color: #1e293b;
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.5;
 }
 
 .status-formulario.status-sucesso { color: #166534; }
 .status-formulario.status-erro { color: #b91c1c; }
 
-/* Campo honeypot: invisível para pessoas, mas disponível para filtros antispam. */
+/* Campo honeypot: invisível para pessoas, mas disponível p ara filtros antispam. */
 .campo-armadilha {
   position: absolute;
   left: -10000px;
