@@ -12,6 +12,23 @@ describe('Contato', () => {
   let component: Contato;
   let fixture: ComponentFixture<Contato>;
 
+  const criarFixtureSemFormspree = (): ComponentFixture<Contato> => {
+    fixture.destroy();
+
+    fixture = TestBed.createComponent(Contato);
+    component = fixture.componentInstance;
+
+    Object.defineProperty(component, 'formspreeEndpoint', {
+      value: '',
+      configurable: true,
+      writable: true,
+    });
+
+    fixture.detectChanges();
+
+    return fixture;
+  };
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [Contato] }).compileComponents();
     fixture = TestBed.createComponent(Contato);
@@ -47,13 +64,16 @@ describe('Contato', () => {
     );
   });
 
-  it('should show a clear setup notice and disable sending until Formspree is configured', () => {
-    const element = fixture.nativeElement as HTMLElement;
+  it('should show a clear setup notice and disable sending until Formspree is configured', async () => {
+    const fixtureTeste = criarFixtureSemFormspree();
+
+    const element = fixtureTeste.nativeElement as HTMLElement;
     const notice = element.querySelector('.aviso-configuracao');
     const submit = element.querySelector<HTMLButtonElement>('button[type="submit"]');
 
     expect(component.formularioConfigurado).toBe(false);
-    expect(notice?.textContent).toContain('ainda está em configuração');
+    expect(notice).not.toBeNull();
+    expect(notice?.textContent ?? '').toContain('ainda está em configuração');
     expect(submit?.disabled).toBe(true);
   });
 
@@ -64,7 +84,10 @@ describe('Contato', () => {
   });
 
   it('should not send a request while the Formspree endpoint is missing', async () => {
-    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+    const fixtureTeste = criarFixtureSemFormspree();
+
+    const form = fixtureTeste.nativeElement.querySelector('form') as HTMLFormElement;
+
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
 
     try {

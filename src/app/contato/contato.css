@@ -154,21 +154,19 @@
 }
 
 .privacidade-formulario {
-  margin: 0.75rem 0 0;
-  transform: translateY(12px);
+  margin: 1rem 0 0;
   color: #64748b;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .status-formulario {
   min-height: 1.5em;
-  margin: 0.95rem 0 0;
-  transform: translateY(10px);
-  color: #1e293b;
-  font-size: 1rem;
-  font-weight: 700;
+  margin: 1rem 0 0;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
   line-height: 1.5;
 }
 
