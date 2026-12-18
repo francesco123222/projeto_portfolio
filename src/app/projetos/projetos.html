@@ -1,36 +1,49 @@
-<section class="projetos-section">
+<section class="projetos-section" aria-labelledby="projetos-title">
   <div class="container">
-
-    <!-- Cabeçalho clicável com a seta -->
-    <div class="titulo-toggle" (click)="alternar()">
-      <h2 class="titulo-secao">Meus <span>Projetos</span></h2>
-      <span class="seta" [class.rotacionada]="portfolioService.projetosAberto()">▼</span>
+    <div class="projetos-heading">
+      <h2 class="titulo-secao" id="projetos-title">Meus <span>Projetos</span></h2>
     </div>
 
-    <!-- Grade de projetos que abre e fecha -->
-      <div class="projetos-grid animar-abertura" [class.aberto]="portfolioService.projetosAberto()">
-        @for (projeto of listaProjetos; track projeto.titulo) {
-          <article class="projeto-card">
-            <div class="card-topo">
-              <h3>{{ projeto.titulo }}</h3>
-              <p>{{ projeto.descricao }}</p>
-            </div>
+    <div class="projetos-grid">
+      @for (projeto of listaProjetos; track projeto.titulo) {
+        <article class="projeto-card">
+          <div class="card-topo">
+            <h3>{{ projeto.titulo }}</h3>
+            <p>{{ projeto.descricao }}</p>
+          </div>
 
-            <div class="card-rodape">
-              <div class="tags">
-                @for (tech of projeto.tecnologias; track tech) {
-                  <span>{{ tech }}</span>
+          <div class="card-rodape">
+            <ul class="tags" aria-label="Tecnologias utilizadas">
+              @for (tech of projeto.tecnologias; track tech) {
+                <li>{{ tech }}</li>
+              }
+            </ul>
+
+            @if (projeto.github || projeto.demo) {
+              <div class="links">
+                @if (projeto.github) {
+                  <a
+                    [href]="projeto.github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-code"
+                    [attr.aria-label]="'Abrir código-fonte de ' + projeto.titulo + ' em uma nova aba'"
+                  >GitHub ↗</a>
+                }
+                @if (projeto.demo) {
+                  <a
+                    [href]="projeto.demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-demo"
+                    [attr.aria-label]="'Abrir demonstração de ' + projeto.titulo + ' em uma nova aba'"
+                  >Ver demonstração ↗</a>
                 }
               </div>
-
-              <div class="links">
-                <a [href]="projeto.github" target="_blank" rel="noopener noreferrer" class="link-code">Código</a>
-                <a [href]="projeto.demo" target="_blank" rel="noopener noreferrer" class="link-demo">Ver Projeto ↗</a>
-              </div>
-            </div>
-          </article>
-        }
-      </div>
-
+            }
+          </div>
+        </article>
+      }
+    </div>
   </div>
 </section>

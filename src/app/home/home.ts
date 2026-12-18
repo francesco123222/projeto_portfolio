@@ -1,17 +1,8 @@
-import { Component, inject } from '@angular/core';
-import { PortfolioService } from '../services/portfolio.service';
+import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-home',
-  styleUrl: './home.css',
   templateUrl: './home.html',
+  styleUrl: './home.css',
 })
-export class HomeComponent {
-  private portfolioService = inject(PortfolioService);
-
-  irParaSecao(secaoId: string): void {
-    this.portfolioService.navegarPara(secaoId);
-  }
-
-}
+export class HomeComponent {}

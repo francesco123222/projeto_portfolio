@@ -1,17 +1,105 @@
 :root {
-  --bg-primary: #ffffff;      /* Branco puro (fundo principal) */
-  --bg-secondary: #f1f5f9;    /* Cinza azulado bem claro (seções alternadas e cards) */
-  --accent-primary: #2563eb;  /* Azul royal vibrante (botões principais, links e destaques) */
-  --accent-hover: #1d4ed8;    /* Azul mais escuro (efeito hover) */
-  --accent-light: #dbeafe;    /* Azul bem suave (fundo de tags de tecnologias/badges) */
-  --text-primary: #0f172a;    /* Azul marinho quase preto (títulos - melhor leitura que preto puro) */
-  --text-secondary: #475569;  /* Cinza ardósia (parágrafos e descrições) */
-  --border-color: #e2e8f0;    /* Borda sutil para separar os cards */
+  color-scheme: light;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --accent-primary: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #dbeafe;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --content-width: 1100px;
+  --header-height: 4.5rem;
+  --radius-card: 0.875rem;
+  --shadow-card: 0 10px 28px rgb(15 23 42 / 7%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: 'Inter', system-ui, sans-serif;
+  width: 100%;
+  min-width: 320px;
   margin: 0;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  font-family: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+app-root,
+main,
+app-home,
+app-sobre,
+app-projetos,
+app-contato {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --header-height: 6.25rem;
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

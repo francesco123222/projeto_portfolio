@@ -1,14 +1,8 @@
-<section class="sobre-section">
+<section class="sobre-section" aria-labelledby="sobre-title">
   <div class="container">
+    <h2 class="titulo-secao" id="sobre-title">Sobre <span>Mim</span></h2>
 
-    <!-- Cabeçalho clicável com a seta -->
-    <div class="titulo-toggle" (click)="alternar()">
-      <h2 class="titulo-secao">Sobre <span>Mim</span></h2>
-      <span class="seta" [class.rotacionada]="portfolioService.sobreAberto()">▼</span>
-    </div>
-
-    <!-- Conteúdo que abre e fecha -->
-    <div class="sobre-grid animar-abertura" [class.aberto]="portfolioService.sobreAberto()">
+    <div class="sobre-grid">
       <div class="sobre-texto">
         <p>
           Sou desenvolvedor apaixonado por resolver problemas através da tecnologia.
@@ -23,17 +17,16 @@
 
       <div class="sobre-skills">
         <h3>Principais Tecnologias</h3>
-        <div class="skills-lista">
-          <span class="skill-badge">Angular</span>
-          <span class="skill-badge">TypeScript</span>
-          <span class="skill-badge">JavaScript (ES6+)</span>
-          <span class="skill-badge">HTML5 & CSS3</span>
-          <span class="skill-badge">RxJS</span>
-          <span class="skill-badge">Git & GitHub</span>
-          <span class="skill-badge">APIs REST</span>
-        </div>
+        <ul class="skills-lista" aria-label="Tecnologias e ferramentas">
+          <li class="skill-badge">Angular</li>
+          <li class="skill-badge">TypeScript</li>
+          <li class="skill-badge">JavaScript (ES6+)</li>
+          <li class="skill-badge">HTML5 &amp; CSS3</li>
+          <li class="skill-badge">RxJS</li>
+          <li class="skill-badge">Git &amp; GitHub</li>
+          <li class="skill-badge">APIs REST</li>
+        </ul>
       </div>
     </div>
-
   </div>
 </section>

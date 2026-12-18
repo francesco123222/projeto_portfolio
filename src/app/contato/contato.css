@@ -1,71 +1,279 @@
 .contato-section {
-  background-color: #0f172a; /* Azul marinho escuro para fechar o site */
+  padding: clamp(3.5rem, 7vw, 4.75rem) 1.5rem 1.35rem;
   color: #ffffff;
-  padding: 5rem 1.5rem 2rem;
+  background: #0f172a;
   text-align: center;
 }
 
 .contato-box {
-  max-width: 700px;
-  margin: 0 auto 4rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 760px;
+  margin: 0 auto 3.25rem;
 }
 
 .contato-box h2 {
-  font-size: 2.2rem;
-  margin-bottom: 1rem;
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.contato-box p {
+.contato-intro {
+  max-width: 620px;
+  margin: 0 auto 1.7rem;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.formulario-contato {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid rgb(226 232 240 / 90%);
+  border-radius: 1rem;
+  box-shadow: 0 18px 42px rgb(2 6 23 / 20%);
+  text-align: left;
+}
+
+.formulario-contato h3 {
+  margin: 0 0 1.25rem;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.aviso-configuracao {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  color: #854d0e;
+  background: #fefce8;
+  border: 1px solid #fde68a;
+  border-radius: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.1rem;
+}
+
+.campo-formulario {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo-largura-total {
+  grid-column: 1 / -1;
+}
+
+.campo-formulario label {
+  color: #1e293b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.campo-formulario input,
+.campo-formulario textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.55rem;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.campo-formulario textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
   color: #94a3b8;
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
+  opacity: 1;
+}
+
+.campo-formulario input:focus,
+.campo-formulario textarea:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);
+}
+
+.acoes-formulario {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.15rem;
+}
+
+.btn-enviar {
+  display: inline-flex;
+  min-width: 175px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  color: #ffffff;
+  background: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: 0.55rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-enviar:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-enviar:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.privacidade-formulario {
+  margin: 1rem 0 0;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.status-formulario {
+  min-height: 1.5em;
+  margin: 1rem 0 0;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.status-formulario.status-sucesso { color: #166534; }
+.status-formulario.status-erro { color: #b91c1c; }
+
+/* Campo honeypot: invisível para pessoas, mas disponível p ara filtros antispam. */
+.campo-armadilha {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contato-alternativo {
+  margin-top: 1.65rem;
+}
+
+.contato-alternativo-titulo {
+  margin: 0 0 0.75rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .contato-botoes {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  align-items: center;
   flex-wrap: wrap;
-}
-
-/* Aplica o mesmo estilo base para <a> e <button> */
-.contato-botoes a,
-.contato-botoes button {
-  padding: 0.85rem 1.75rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 1rem;
-  font-family: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-branco {
-  background-color: #2563eb;
-  border: 1px solid #2563eb; /* Mantém a altura idêntica aos botões com borda */
-  color: #ffffff;
-}
-
-.btn-branco:hover {
-  background-color: #1d4ed8;
-  border-color: #1d4ed8;
+  gap: 12px;
 }
 
 .btn-transparente {
-  background-color: transparent; /* Remove o fundo cinza padrão da tag <button> */
-  border: 1px solid #334155;
-  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-.btn-transparente:hover {
-  border-color: #38bdf8;
-  color: #38bdf8;
+.btn-transparente fa-icon {
+  font-size: 18px;
+}
+
+.contato-botoes a,
+.contato-botoes button {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1.1rem;
+  color: #f8fafc;
+  background: transparent;
+  border: 1px solid #475569;
+  border-radius: 0.55rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.contato-botoes a:hover,
+.contato-botoes button:hover {
+  color: #ffffff;
+  background: #1e293b;
+  border-color: #60a5fa;
+  transform: translateY(-1px);
+}
+
+.mensagem-email {
+  min-height: 1.5em;
+  margin: 0.8rem 0 0;
+  color: #bfdbfe;
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .footer {
-  border-top: 1px solid #1e293b;
-  padding-top: 1.5rem;
-  color: #64748b;
-  font-size: 0.9rem;
+  padding-top: 1.3rem;
+  color: #94a3b8;
+  border-top: 1px solid #334155;
+  font-size: 0.85rem;
+}
+
+.footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  .contato-section { padding: 3.25rem 1rem 1.2rem; }
+  .contato-box { margin-bottom: 2.5rem; }
+  .formulario-grid { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .campo-largura-total { grid-column: auto; }
+  .acoes-formulario { justify-content: stretch; }
+  .btn-enviar { width: 100%; }
+  .contato-botoes a,
+  .contato-botoes button { flex: 1 1 135px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campo-formulario input,
+  .campo-formulario textarea,
+  .btn-enviar,
+  .contato-botoes a,
+  .contato-botoes button { transition: none; }
 }

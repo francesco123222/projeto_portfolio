@@ -1,26 +1,157 @@
-<section class="contato-section">
+<section class="contato-section" aria-labelledby="contato-title">
   <div class="container contato-box">
-    <h2>Vamos trabalhar juntos?</h2>
-    <p>Estou disponível para vagas, freelas ou troca de ideias sobre desenvolvimento.</p>
+    <h2 id="contato-title">Vamos trabalhar juntos?</h2>
+    <p class="contato-intro">
+      Estou disponível para vagas, freelas ou troca de ideias sobre desenvolvimento.
+      Envie sua mensagem pelo formulário abaixo.
+    </p>
 
-    <div class="contato-botoes">
-      <a href="mailto:seuemail@exemplo.com" class="btn-branco">Enviar E-mail</a>
+    <div class="formulario-contato">
+      <h3 id="formulario-contato-title">Envie uma mensagem</h3>
 
-      <!-- Opção prática para quem usa webmail -->
-      <button type="button" (click)="copiarEmail()" class="btn-transparente">
-        {{ emailCopiado ? 'E-mail copiado!' : 'Copiar E-mail' }}
-      </button>
+      @if (!formularioConfigurado) {
+        <p class="aviso-configuracao" id="aviso-configuracao" role="status">
+          O formulário ainda está em configuração e não recebe mensagens. O proprietário do site
+          precisa conectar o endpoint do serviço de envio antes de publicar o portfólio.
+        </p>
+      }
 
-      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-transparente">
-        LinkedIn
-      </a>
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-transparente">
-        GitHub
-      </a>
+      <form
+        class="formulario-grid"
+        aria-labelledby="formulario-contato-title"
+        [attr.aria-describedby]="!formularioConfigurado ? 'aviso-configuracao' : null"
+        (submit)="enviarMensagem($event)"
+      >
+        <div class="campo-armadilha" aria-hidden="true">
+          <label for="website">Deixe este campo vazio</label>
+          <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="campo-formulario">
+          <label for="nome-contato">Nome</label>
+          <input
+            id="nome-contato"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="80"
+            placeholder="Como podemos chamar você?"
+            required
+          >
+        </div>
+
+        <div class="campo-formulario">
+          <label for="email-visitante">Seu e-mail</label>
+          <input
+            id="email-visitante"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder="voce@exemplo.com"
+            required
+          >
+        </div>
+
+        <div class="campo-formulario campo-largura-total">
+          <label for="assunto-contato">Assunto</label>
+          <input
+            id="assunto-contato"
+            name="subject"
+            type="text"
+            maxlength="120"
+            placeholder="Sobre o que gostaria de conversar?"
+            required
+          >
+        </div>
+
+        <div class="campo-formulario campo-largura-total">
+          <label for="mensagem-contato">Mensagem</label>
+          <textarea
+            id="mensagem-contato"
+            name="message"
+            rows="5"
+            minlength="10"
+            maxlength="4000"
+            placeholder="Escreva sua mensagem..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="acoes-formulario campo-largura-total">
+          <button type="submit" class="btn-enviar" [disabled]="enviando() || !formularioConfigurado">
+            {{ enviando() ? 'Enviando mensagem…' : 'Enviar mensagem' }}
+          </button>
+        </div>
+      </form>
+
+      <p class="privacidade-formulario">OBS: Ao enviar, seu nome, e-mail e mensagem serão processados pelo Formspree para encaminhar seu contato.</p>
+
+      <p
+        class="status-formulario"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        [class.status-sucesso]="statusFormulario() === 'success'"
+        [class.status-erro]="statusFormulario() === 'error'"
+      >
+        {{ mensagemFormulario() }}
+      </p>
     </div>
+
+    @if (emailConfigurado || linkedinConfigurado || githubConfigurado) {
+      <div class="contato-alternativo">
+        <p class="contato-alternativo-titulo">
+          Outras formas de contato
+        </p>
+
+        <div class="contato-botoes" aria-label="Outros canais de contato">
+
+          @if (emailConfigurado) {
+            <button
+              type="button"
+              (click)="copiarEmail()"
+              class="btn-transparente"
+            >
+              <fa-icon [icon]="faEnvelope" aria-hidden="true"></fa-icon>
+              {{ emailCopiado() ? 'E-mail copiado!' : 'Copiar e-mail' }}
+            </button>
+          }
+
+          @if (linkedinConfigurado) {
+            <a
+              [href]="linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-transparente"
+            >
+              <fa-icon [icon]="faLinkedin" aria-hidden="true"></fa-icon>
+              LinkedIn ↗
+            </a>
+          }
+
+          @if (githubConfigurado) {
+            <a
+              [href]="githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-transparente"
+            >
+              <fa-icon [icon]="faGithub" aria-hidden="true"></fa-icon>
+              GitHub ↗
+            </a>
+          }
+
+        </div>
+
+        <p class="mensagem-email" role="status" aria-live="polite">
+          {{ mensagemEmail() }}
+        </p>
+      </div>
+    }
   </div>
 
   <footer class="footer">
-    <p>© 2026 Francesco Antony. Desenvolvido com Angular.</p>
+    <p>© {{ anoAtual }} Francesco Antony. Desenvolvido com Angular.</p>
   </footer>
 </section>
