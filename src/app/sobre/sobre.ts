@@ -1,16 +1,8 @@
-import { Component, inject } from '@angular/core';
-import { PortfolioService } from '../services/portfolio.service';
+import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-sobre',
-  styleUrl: './sobre.css',
   templateUrl: './sobre.html',
+  styleUrl: './sobre.css',
 })
-export class Sobre {
-  portfolioService = inject(PortfolioService);
-
-  alternar(): void {
-    this.portfolioService.sobreAberto.update((valor) => !valor);
-  }
-}
+export class Sobre {}

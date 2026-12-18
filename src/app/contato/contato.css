@@ -1,71 +1,129 @@
 .contato-section {
-  background-color: #0f172a; /* Azul marinho escuro para fechar o site */
+  padding: clamp(3.5rem, 7vw, 4.75rem) 1.5rem 1.35rem;
   color: #ffffff;
-  padding: 5rem 1.5rem 2rem;
+  background: #0f172a;
   text-align: center;
 }
 
 .contato-box {
-  max-width: 700px;
-  margin: 0 auto 4rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 720px;
+  margin: 0 auto 3.25rem;
 }
 
 .contato-box h2 {
-  font-size: 2.2rem;
-  margin-bottom: 1rem;
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.contato-box p {
-  color: #94a3b8;
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
+.contato-intro {
+  margin: 0 0 1.7rem;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .contato-botoes {
   display: flex;
-  justify-content: center;
-  gap: 1rem;
+  width: 100%;
+  min-width: 0;
   flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
-/* Aplica o mesmo estilo base para <a> e <button> */
 .contato-botoes a,
 .contato-botoes button {
-  padding: 0.85rem 1.75rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 1rem;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
   font-family: inherit;
+  font-size: 0.925rem;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-branco {
-  background-color: #2563eb;
-  border: 1px solid #2563eb; /* Mantém a altura idêntica aos botões com borda */
   color: #ffffff;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary) !important;
 }
 
 .btn-branco:hover {
-  background-color: #1d4ed8;
-  border-color: #1d4ed8;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover) !important;
+  transform: translateY(-1px);
 }
 
 .btn-transparente {
-  background-color: transparent; /* Remove o fundo cinza padrão da tag <button> */
-  border: 1px solid #334155;
   color: #f8fafc;
+  background: transparent;
+  border-color: #475569 !important;
 }
 
 .btn-transparente:hover {
-  border-color: #38bdf8;
-  color: #38bdf8;
+  color: #ffffff;
+  background: #1e293b;
+  border-color: #60a5fa !important;
+  transform: translateY(-1px);
+}
+
+.contato-pendente {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.925rem;
+}
+
+.contato-box > .mensagem-email {
+  min-height: 1.5em;
+  margin: 0.9rem 0 0;
+  color: #bfdbfe;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .footer {
-  border-top: 1px solid #1e293b;
-  padding-top: 1.5rem;
-  color: #64748b;
-  font-size: 0.9rem;
+  padding-top: 1.3rem;
+  color: #94a3b8;
+  border-top: 1px solid #334155;
+  font-size: 0.85rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .contato-section {
+    padding: 3.25rem 1.1rem 1.2rem;
+  }
+
+  .contato-box {
+    margin-bottom: 2.5rem;
+  }
+
+  .contato-botoes a,
+  .contato-botoes button {
+    flex: 1 1 135px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contato-botoes a,
+  .contato-botoes button {
+    transition: none;
+  }
 }

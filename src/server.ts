@@ -29,7 +29,7 @@ const angularApp = new AngularNodeAppEngine();
  */
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
+    maxAge: '7d',
     index: false,
     redirect: false,
   }),

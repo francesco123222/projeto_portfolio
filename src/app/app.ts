@@ -1,10 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
 import { HomeComponent } from './home/home';
 import { Sobre } from './sobre/sobre';
 import { ProjetosComponent } from './projetos/projetos';
 import { Contato } from './contato/contato';
-import { PortfolioService } from './services/portfolio.service';
 
 @Component({
   imports: [HomeComponent, Sobre, ProjetosComponent, Contato],
@@ -12,12 +10,4 @@ import { PortfolioService } from './services/portfolio.service';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('portfolio');
-
-  portfolioService = inject(PortfolioService);
-
-  irPara(secaoId: string): void {
-    this.portfolioService.navegarPara(secaoId);
-  }
-}
+export class App {}
